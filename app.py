@@ -21,7 +21,7 @@ def resource_path(relative_path):
     return os.path.join(base_path, relative_path)
 
 app = Flask(__name__)
-UPLOAD_FOLDER = resource_path('content')
+UPLOAD_FOLDER = 'content'
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 # 获取本机局域网 IP
@@ -337,23 +337,52 @@ HTML_TEMPLATE = '''
         </div>
     </div>
 
-    <script>
-        document.querySelectorAll('.btn-copy').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const url = btn.getAttribute('data-url');
-                navigator.clipboard.writeText(url).then(() => {
-                    btn.textContent = '✅ 已复制';
-                    btn.classList.add('copied');
-                    setTimeout(() => {
-                        btn.textContent = '📋 复制';
-                        btn.classList.remove('copied');
-                    }, 2000);
-                }).catch(err => {
-                    alert('复制失败: ' + err);
-                });
+<script>
+document.querySelectorAll('.btn-copy').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const url = btn.getAttribute('data-url');
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText !== 'undefined') {
+            navigator.clipboard.writeText(url).then(() => {
+                btn.textContent = '✅ 已复制';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = '📋 复制';
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.warn('Clipboard API 失败:', err);
+                fallbackCopy(url, btn);
             });
-        });
-    </script>
+        } else {
+            fallbackCopy(url, btn);
+        }
+    });
+});
+
+function fallbackCopy(text, button) {
+    const textarea = document.createElement("textarea");  // ✅ 改为双引号
+    textarea.value = text;
+    textarea.style.position = "fixed";                   // ✅ 全部用双引号
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+    try {
+        document.execCommand("copy");                    // ✅
+        button.textContent = "✅ 已复制";
+        button.classList.add("copied");
+        setTimeout(() => {
+            button.textContent = "📋 复制";
+            button.classList.remove("copied");
+        }, 2000);
+    } catch (err) {
+        alert("复制失败，请手动复制:\\n" + text);        
+    } finally {
+        document.body.removeChild(textarea);
+    }
+}
+</script>
 </body>
 </html>
 '''
@@ -460,6 +489,14 @@ def index():
 
 @app.route('/content/<filename>')
 def download_file(filename):
+    file_path = os.path.join(UPLOAD_FOLDER, filename)
+    print(f"📥 请求: /content/{filename}")
+    print(f"📁 目录: {os.path.abspath(UPLOAD_FOLDER)}")
+    print(f"📄 路径: {os.path.abspath(file_path)}")
+    print(f"🔍 存在: {os.path.exists(file_path)}")
+
+    if not os.path.exists(file_path):
+        return "文件不存在", 404
     return send_from_directory(UPLOAD_FOLDER, filename)
 
 # ==================== GUI 弹窗部分 ====================
@@ -518,6 +555,9 @@ def create_gui():
 
 # ==================== 主程序入口 ====================
 if __name__ == '__main__':
+    # ✅ 关键：切换到 .exe 所在目录
+    if hasattr(sys, '_MEIPASS'):
+        os.chdir(os.path.dirname(sys.executable))
     print(f"\n{'='*60}")
     print("🚀 资料共享盒 启动中...")
     print(f"   将在 {PORT} 端口启动服务")
