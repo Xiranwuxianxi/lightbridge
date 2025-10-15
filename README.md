@@ -10,7 +10,7 @@ pyinstaller --onefile --windowed --clean app.py
 
 后续准备扩展：
 二维码生成功能（扫码访问）或者 开机自启配置
-
+文件重命名
 
 Lightbridge是一个专注于构建高效、灵活的跨平台通信框架的开源项目，旨在简化不同系统间的交互与数据传输。
 
@@ -18,3 +18,10 @@ Lightbridge是一个专注于构建高效、灵活的跨平台通信框架的开
 ```python
 pip install -r requirement.txt
 ```
+
+目前样例：
+![img.png](img.png)
+
+
+
+原本想用ngrok做个内网穿透的，但是没做好，后面就没搞了，于是有个历史遗留代码

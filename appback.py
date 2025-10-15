@@ -7,7 +7,7 @@ import datetime
 
 app = Flask(__name__)
 UPLOAD_FOLDER = 'content'
-BASE_URL = "http://127.0.0.1:6000"  # ← 修改为你的公网地址（如 ngrok 地址）
+BASE_URL = "http://127.0.0.1:6000"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 # HTML 模板（含命名 + 复制链接）
