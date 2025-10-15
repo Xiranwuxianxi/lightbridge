@@ -4,12 +4,24 @@ from tkinter import messagebox
 import threading
 import webbrowser
 import socket
-import os
+import os,sys
 import datetime
 from flask import Flask, request, render_template_string, send_from_directory, redirect, url_for
 
+
+# 寻找资源
+def resource_path(relative_path):
+    """ 获取资源文件的正确路径，支持 PyInstaller 打包 """
+    if hasattr(sys, '_MEIPASS'):
+        # 打包后：使用 .exe 所在目录
+        base_path = os.path.dirname(sys.executable)
+    else:
+        # 开发时：使用脚本所在目录
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
+
 app = Flask(__name__)
-UPLOAD_FOLDER = 'content'
+UPLOAD_FOLDER = resource_path('content')
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 # 获取本机局域网 IP
@@ -27,6 +39,9 @@ def get_local_ip():
 def is_port_free(port):
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         return s.connect_ex(('127.0.0.1', port)) != 0
+
+
+
 
 # 自动查找从 9090 开始的空闲端口
 def find_free_port(start=9090):
