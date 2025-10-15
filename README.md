@@ -33,6 +33,9 @@ pip install -r requirement.txt
 ```
 
 目前样例：
+
+![1760505579877](image/README/1760505579877.png)
+
 ![img.png](img.png)
 
 原本想用 ngrok 做个内网穿透的，但是没做好，后面就没搞了，于是有个历史遗留代码
