@@ -28,18 +28,18 @@ def is_port_free(port):
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         return s.connect_ex(('127.0.0.1', port)) != 0
 
-# 自动查找从 6000 开始的空闲端口
-def find_free_port(start=6000):
+# 自动查找从 9090 开始的空闲端口
+def find_free_port(start=9090):
     port = start
     while port < 65535:
         if is_port_free(port):
             return port
         port += 1
-    raise OSError("No free port found between 6000-65534")
+    raise OSError("No free port found between 9090-65534")
 
 # 全局变量存储服务信息（GUI 需要使用）
 LOCAL_IP = get_local_ip()
-PORT = find_free_port(6000)  # 动态分配
+PORT = find_free_port(9090)  # 动态分配
 BASE_URL = f"http://{LOCAL_IP}:{PORT}"
 LOCAL_URL = f"http://127.0.0.1:{PORT}"
 

@@ -4,7 +4,7 @@
 于是做了一个windows自己电脑端当作服务器的exe
 
 打包命令：
-```
+```python
 pyinstaller --onefile --windowed --clean app.py
 ```
 
@@ -13,3 +13,8 @@ pyinstaller --onefile --windowed --clean app.py
 
 
 Lightbridge是一个专注于构建高效、灵活的跨平台通信框架的开源项目，旨在简化不同系统间的交互与数据传输。
+
+所需依赖下载：
+```python
+pip install -r requirement.txt
+```
