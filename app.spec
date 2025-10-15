@@ -5,7 +5,7 @@ a = Analysis(
     ['app.py'],
     pathex=[],
     binaries=[],
-    datas=[('content', 'content')],
+    datas=[],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
