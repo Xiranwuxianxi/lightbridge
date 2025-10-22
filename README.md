@@ -7,11 +7,14 @@
 在当前文件夹的根目录下
 
 ```
-venv\Scripts\activate
+conda create -n lightbridge python=3.9 -y
+
+conda activate lightbridge
 
 pip install -r requirement.txt
 
-然后点击start.bat文件就可以了
+python app.py
+  
 ```
 
 打包命令：
@@ -43,19 +46,7 @@ pip install -r requirement.txt
 虚拟环境创建：
 
 ```cmd
-# 创建虚拟环境（会生成 venv 文件夹）
-python -m venv venv
-
-# 激活虚拟环境
-# Windows:
-
-venv\Scripts\activate
-# macOS/Linux:
-# source venv/bin/activate
-
-# 安装依赖
-pip install flask
-
+ 
 # 保存依赖（可选）
 pip freeze > requirements.txt
 ```
